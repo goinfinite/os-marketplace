@@ -39,7 +39,7 @@
   ],
   "installCmdSteps": [
     "if [[ $(echo -n '%adminPassword%' | wc -m) -lt 12 ]]; then echo -n AdminPasswordTooShort >&2; exit 1; fi",
-    "curl -skL -o %installTempDir%/joomla.zip https://goinfinite.net/assets/os/marketplace/joomla/joomla.zip",
+    "curl -fsSL -o %installTempDir%/joomla.zip https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.zip",
     "unzip -o %installTempDir%/joomla.zip -d %installDirectory%",
     "os db create -n 'joomlaDb_%installUuid%' -t mysql",
     "os db create-user -n 'joomlaDb_%installUuid%' -t mysql -u 'joomlaUser_%installUuid%' -p '%installRandomPassword%' -r all",
