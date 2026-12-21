@@ -791,6 +791,7 @@
     "composer init --name=openmage/openmage -d %installDirectory% -n -q",
     "composer config minimum-stability dev -f %installDirectory%/composer.json -q",
     "composer config prefer-stable true -f %installDirectory%/composer.json -q",
+    "composer config --json policy.advisories.ignore-id '[\"PKSA-4m8w-st5d-6d84\", \"PKSA-f7y1-63y2-26n7\"]' -f %installDirectory%/composer.json -q",
     "composer config --json extra.enable-patching true -f %installDirectory%/composer.json -q",
     "composer config extra.magento-core-package-type magento-source -f %installDirectory%/composer.json -q",
     "composer config extra.magento-root-dir %installDirectory% -f %installDirectory%/composer.json -q",

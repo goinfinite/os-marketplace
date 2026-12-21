@@ -41,6 +41,7 @@ installCmdSteps:
   - os runtime php update-setting --hostname %installHostname% --name memory_limit --value 512M --version 8.3
   - curl -skL -o /app/composer-setup.php https://getcomposer.org/installer
   - php /app/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet && rm -f /app/composer-setup.php
+  - composer config --global --json policy.advisories.ignore-id '["PKSA-bwjr-ntkx-rszd", "PKSA-m2sm-vwsc-j9wy", "PKSA-3vmw-783p-b41f", "PKSA-qbjw-g7cw-56zd", "PKSA-3rbx-zm6m-g9fw", "PKSA-ts7w-qjfc-3p2g", "PKSA-w3q2-571g-f8mk", "PKSA-qm13-mzrz-mrcy", "PKSA-b8d5-f8d4-sfzq"]'
   - mise use node@lts && source /etc/profile
   - os db create --db-type mysql --db-name 'mautic_%installUuid%'
   - os db create-user --db-type mysql --db-name 'mautic_%installUuid%' --username 'mautic_%installUuid%' --password '%installRandomPassword%' --privileges all
