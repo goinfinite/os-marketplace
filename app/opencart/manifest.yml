@@ -31,9 +31,9 @@ dataFields:
     specificType: email
     isRequired: true
 installCmdSteps:
-  - curl -skL -o %installTempDir%/opencart.zip https://goinfinite.net/assets/os/marketplace/opencart/opencart.zip
+  - curl -fsSL -o %installTempDir%/opencart.zip https://github.com/opencart/opencart/releases/download/4.1.0.4/opencart-4.1.0.4.zip
   - unzip -o %installTempDir%/opencart.zip -d %installTempDir%
-  - mv %installTempDir%/opencart-*/upload/* %installDirectory%
+  - mv %installTempDir%/upload/* %installDirectory%
   - cp %installDirectory%/config-dist.php %installDirectory%/config.php
   - cp %installDirectory%/admin/config-dist.php %installDirectory%/admin/config.php
   - os runtime php update -n '%installHostname%' -v 8.2

@@ -3,6 +3,20 @@
 ## v2
 ```
 
+# 2026-12-21
+
+fix: replace legacy marketplace asset downloads with official sources
+  - WordPress downloads WP-CLI from the official wp-cli/builds GitHub raw URL
+  - Joomla downloads the pinned 5.4.12 full package from the official joomla/joomla-cms GitHub release
+  - OpenCart downloads the pinned 4.1.0.4 release from the official opencart/opencart GitHub release and extracts its root upload/ directory
+
+fix: allow the Vaimo composer-patches plugin during OpenMage install
+  - OpenMage 20.x requires vaimo/composer-patches; Composer blocked it without an allow-plugins entry
+
+fix: install Umami pnpm from the npm registry
+  - The mise aqua backend called the unauthenticated GitHub API and hit a 403 rate limit in CI
+  - Global npm install pins pnpm 12.3.4 without GitHub API calls
+
 # 2026-09-28
 
 fix: set GOMEMLIMIT for marketplace PocketBase instances
