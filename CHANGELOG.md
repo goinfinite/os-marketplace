@@ -5,6 +5,12 @@
 
 # 2026-12-21
 
+fix: repair marketplace installs broken after the Debian Trixie and Composer advisory updates
+  - Drupal and Adobe Commerce use the default MariaDB service because 10.6 is not available on Debian Trixie
+  - Drupal pins `drupal/recommended-project` to major version 11 because Drupal 12 conflicts with the current Drush release
+  - Evolution API uses its local cache and no longer requires the Redis service, whose installer key URL returns 403
+  - Mautic and OpenMage ignore the specific Composer advisory IDs that block their pinned upstream dependency versions during resolution while keeping them visible to `composer audit`; Mautic scopes the policy to a per-install `COMPOSER_HOME` removed on uninstall. Removal review is tracked in #136
+
 fix: replace legacy marketplace asset downloads with official sources
   - WordPress downloads WP-CLI from the official wp-cli/builds GitHub raw URL
   - Joomla downloads the pinned 5.4.12 full package from the official joomla/joomla-cms GitHub release

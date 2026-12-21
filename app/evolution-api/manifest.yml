@@ -8,7 +8,6 @@ type: app
 description: Evolution API is an open-source WhatsApp integration API that supports multiple messaging services. It provides a RESTful API for WhatsApp Web control using the Baileys library, with integrations for Typebot, Chatwoot, Dify, OpenAI, and more.
 services:
   - postgresql:15
-  - redis:7.2
 installCmdSteps:
   - install_packages -qqy ffmpeg
   - os db create --db-type postgresql --db-name 'evolution_%installUuid%'

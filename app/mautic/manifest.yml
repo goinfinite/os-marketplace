@@ -41,10 +41,11 @@ installCmdSteps:
   - os runtime php update-setting --hostname %installHostname% --name memory_limit --value 512M --version 8.3
   - curl -skL -o /app/composer-setup.php https://getcomposer.org/installer
   - php /app/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet && rm -f /app/composer-setup.php
+  - "COMPOSER_HOME=/app/.composer_%installUuid% composer config --global --json policy.advisories.ignore-id '{\"PKSA-bwjr-ntkx-rszd\": {\"on-audit\": false}, \"PKSA-m2sm-vwsc-j9wy\": {\"on-audit\": false}, \"PKSA-3vmw-783p-b41f\": {\"on-audit\": false}, \"PKSA-qbjw-g7cw-56zd\": {\"on-audit\": false}, \"PKSA-3rbx-zm6m-g9fw\": {\"on-audit\": false}, \"PKSA-ts7w-qjfc-3p2g\": {\"on-audit\": false}, \"PKSA-w3q2-571g-f8mk\": {\"on-audit\": false}, \"PKSA-qm13-mzrz-mrcy\": {\"on-audit\": false}, \"PKSA-b8d5-f8d4-sfzq\": {\"on-audit\": false}}'"
   - mise use node@lts && source /etc/profile
   - os db create --db-type mysql --db-name 'mautic_%installUuid%'
   - os db create-user --db-type mysql --db-name 'mautic_%installUuid%' --username 'mautic_%installUuid%' --password '%installRandomPassword%' --privileges all
-  - /usr/local/lsws/lsphp83/bin/php -d memory_limit=512M /usr/local/bin/composer create-project mautic/recommended-project /app/mautic_%installHostname% --ignore-platform-req=ext-imap
+  - COMPOSER_HOME=/app/.composer_%installUuid% /usr/local/lsws/lsphp83/bin/php -d memory_limit=512M /usr/local/bin/composer create-project mautic/recommended-project /app/mautic_%installHostname% --ignore-platform-req=ext-imap
   - mkdir -p /app/mautic_%installHostname%/var/cache /app/mautic_%installHostname%/var/logs
   - rm -fr %installDirectory% && ln -s /app/mautic_%installHostname%/docroot %installDirectory%
   - /usr/local/lsws/lsphp83/bin/php -d memory_limit=512M /app/mautic_%installHostname%/bin/console mautic:install %installHostname% --db_host=localhost --db_port=3306 --db_name='mautic_%installUuid%' --db_user='mautic_%installUuid%' --db_password='%installRandomPassword%' --admin_username=%adminUsername% --admin_password='%adminPassword%' --admin_email='%adminEmail%' --admin_firstname=%adminFirstName% --admin_lastname=%adminLastName% --no-interaction --force
@@ -55,6 +56,7 @@ installCmdSteps:
   - os cron create -s "10,25,40,55 * * * *" -d "mauticCampaignsTrigger" -c "/usr/local/lsws/lsphp83/bin/php -d memory_limit=512M /app/mautic_%installHostname%/bin/console mautic:campaigns:trigger"
 uninstallCmdSteps:
   - rm -f /infinite/mise.toml
+  - rm -fr /app/.composer_%installUuid%
   - mv /app/mautic_%installHostname% /app/.trash/mautic_%installHostname%_%installUuid%
   - unlink %installDirectory% && mkdir %installDirectory% && chown nobody:nogroup %installDirectory%
   - os db delete-user --db-type mysql --db-name 'mautic_%installUuid%' --db-username 'mautic_%installUuid%'
