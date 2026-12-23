@@ -11,7 +11,7 @@ description: |
   local models via Ollama, multi-user management, RAG, web search, and rich
   conversation management.
 installCmdSteps:
-  - mise x python@3.11 -- pip install open-webui==0.9.6
+  - MISE_PYTHON_GITHUB_ATTESTATIONS=false mise x python@3.11 -- pip install open-webui==0.9.6
   - |
     os services create-custom \
       --type application \
