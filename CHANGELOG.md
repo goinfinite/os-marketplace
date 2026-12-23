@@ -3,6 +3,13 @@
 ## v2
 ```
 
+# 2026-12-23
+
+fix: disable GitHub attestation checks when Open WebUI installs Python
+  - `mise` verifies GitHub artifact attestations for `python@3.11.18` through the unauthenticated GitHub API
+  - The CI runner IP hit the 403 rate limit on 2026-12-23 and the install failed before `pip`
+  - The install sets `MISE_PYTHON_GITHUB_ATTESTATIONS=false` to skip this API call
+
 # 2026-12-21
 
 fix: repair marketplace installs broken after the Debian Trixie and Composer advisory updates
