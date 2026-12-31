@@ -3,6 +3,13 @@
 ## v2
 ```
 
+# 2026-12-31
+
+fix: repair Drupal and OpenMage installs after upstream releases
+  - Drush 15 replaced the `drush` entrypoint and dropped `site:install`; Drupal pins `drush/drush:^13` to keep `vendor/bin/drush site:install`
+  - Two new `nesbot/carbon` advisories published on 2026-12-26 block OpenMage 20.x dependency resolution
+  - OpenMage adds both advisory IDs to the resolution-only ignore map, keeping `composer audit` visibility; no fixed Carbon 2.x release exists
+
 # 2026-12-23
 
 fix: disable GitHub attestation checks when Open WebUI installs Python
