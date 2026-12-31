@@ -10,6 +10,14 @@ fix: repair Drupal and OpenMage installs after upstream releases
   - Two new `nesbot/carbon` advisories published on 2026-12-26 block OpenMage 20.x dependency resolution
   - OpenMage adds both advisory IDs to the resolution-only ignore map, keeping `composer audit` visibility; no fixed Carbon 2.x release exists
 
+# 2026-12-23
+
+fix: disable GitHub attestation checks when Open WebUI installs Python
+  - `mise` verifies GitHub artifact attestations for `python@3.11.18` through the unauthenticated GitHub API
+  - The CI runner IP hit the 403 rate limit on 2026-12-23 and the install failed before `pip`
+  - The install sets `MISE_PYTHON_GITHUB_ATTESTATIONS=false` to skip this API call
+  - Accepted tradeoff: the flag disables GitHub publisher attestation verification for the Python build; on a fresh install without a lockfile, `mise` only records a new hash and does not compare the download to a published checksum
+
 # 2026-12-21
 
 fix: repair marketplace installs broken after the Debian Trixie and Composer advisory updates
